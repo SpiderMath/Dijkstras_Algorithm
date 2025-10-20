@@ -1,0 +1,29 @@
+{
+  "nodes": [
+    {"id": "A"},
+    {"id": "B"},
+    {"id": "C"},
+    {"id": "D"},
+    {"id": "E"},
+    {"id": "F"},
+    {"id": "G"},
+    {"id": "H"},
+    {"id": "I"},
+    {"id": "J"}
+  ],
+  "edges": [
+    {"source": "A", "target": "B", "weight": 4},
+    {"source": "A", "target": "C", "weight": 2},
+    {"source": "B", "target": "D", "weight": 5},
+    {"source": "B", "target": "E", "weight": 1},
+    {"source": "C", "target": "D", "weight": 3},
+    {"source": "D", "target": "F", "weight": 2},
+    {"source": "D", "target": "G", "weight": 4},
+    {"source": "F", "target": "H", "weight": 3},
+    {"source": "F", "target": "I", "weight": 6},
+    {"source": "F", "target": "J", "weight": 1},
+    {"source": "G", "target": "H", "weight": 2},
+    {"source": "H", "target": "I", "weight": 1},
+    {"source": "J", "target": "C", "weight": 5}
+  ]
+}

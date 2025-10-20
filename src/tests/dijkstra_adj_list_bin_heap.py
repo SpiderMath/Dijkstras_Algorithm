@@ -3,16 +3,319 @@ from .utils import create_arbitrary_graphs, compare_dijkstra_results, normalise_
 from algorithms import dijkstra_adj_list_bin_heap
 import timeit
 import matplotlib.pyplot as plt
+import networkx as nx
+import json
+from pyvis.network import Network
 
-basepath = "output/benchmarks/dijkstra_adj_list_bin_heap"
+basepath = "output/real_world/dijkstra_adj_list_bin_heap"
+djk = dijkstra_adj_list_bin_heap.dijkstra_binary_heap
 
 def custom():
-    pass
+    json_file_path = "data/example/figure_1.json"
+    G = nx.Graph()
+
+    try:
+        with open(json_file_path, 'r') as f:
+            data = json.load(f)
+            G = nx.node_link_graph(data, edges="edges")
+
+        print(f"Successfully loaded graph from {json_file_path}.")
+        print(f"Graph has {G.number_of_nodes()} nodes and {G.number_of_edges()} edges.")
+
+    except FileNotFoundError:
+        print(f"--- WARNING: File not found at {json_file_path} ---")
+
+    except Exception as e:
+        print(f"Error loading graph from JSON: {e}")
+        print("The file might not be in 'node-link' format. Please check the file.")
+        exit()
+
+    if G.number_of_nodes() == 0:
+        print("Graph is empty. Exiting.")
+        exit()
+
+    source_node = list(G.nodes())[0]
+    print(f"Running Dijkstra's algorithm from source node: {source_node}")
+
+    distances, predecessors = djk(G, source_node)
+
+    # The predecessors dict defines the shortest-path tree
+    tree_edges = set()
+    for node, pred in predecessors.items():
+        if pred is not None:
+            # We add a sorted tuple to uniquely identify undirected edges
+            tree_edges.add(tuple(sorted((node, pred))))
+
+    print(f"Identified {len(tree_edges)} edges in the shortest-path tree.")
+
+    try:
+        pos = nx.spring_layout(G, k=0.1, iterations=20)
+    except Exception as e:
+        pos = nx.spring_layout(G)
+
+    edge_colors = []
+    edge_widths = []
+
+    for u, v in G.edges():
+        if tuple(sorted((u, v))) in tree_edges:
+            edge_colors.append('red')
+            edge_widths.append(1.5) # Thinner for a static plot
+        else:
+            edge_colors.append('#cccccc') # Gray
+            edge_widths.append(0.25)   # Much thinner for a static plot
+
+    print("Drawing graph with Matplotlib... (this may take a moment)")
+    plt.figure(figsize=(20, 20))
+
+    nx.draw_networkx_nodes(G, pos, node_size=10, node_color='blue')
+    nx.draw_networkx_edges(G, pos, edge_color=edge_colors, width=edge_widths)
+
+    plt.axis('off') # Hide the axes
+
+    output_path = 'output/sample/fig_1_bin_heap.png'
+
+    plt.savefig(output_path, dpi=300, bbox_inches='tight')
+    plt.clf()
+
+    json_file_path = f"data/example/figure_2.json"
+    G = nx.Graph()
+
+    try:
+        with open(json_file_path, 'r') as f:
+            data = json.load(f)
+            G = nx.node_link_graph(data, edges="edges")
+
+        print(f"Successfully loaded graph from {json_file_path}.")
+        print(f"Graph has {G.number_of_nodes()} nodes and {G.number_of_edges()} edges.")
+
+    except FileNotFoundError:
+        print(f"--- WARNING: File not found at {json_file_path} ---")
+
+    except Exception as e:
+        print(f"Error loading graph from JSON: {e}")
+        print("The file might not be in 'node-link' format. Please check the file.")
+        exit()
+
+    if G.number_of_nodes() == 0:
+        print("Graph is empty. Exiting.")
+        exit()
+
+    source_node = list(G.nodes())[0]
+    print(f"Running Dijkstra's algorithm from source node: {source_node}")
+
+    distances, predecessors = djk(G, source_node)
+
+    # The predecessors dict defines the shortest-path tree
+    tree_edges = set()
+    for node, pred in predecessors.items():
+        if pred is not None:
+            # We add a sorted tuple to uniquely identify undirected edges
+            tree_edges.add(tuple(sorted((node, pred))))
+
+    print(f"Identified {len(tree_edges)} edges in the shortest-path tree.")
+
+    try:
+        pos = nx.spring_layout(G, k=0.1, iterations=20)
+    except Exception as e:
+        pos = nx.spring_layout(G)
+
+    edge_colors = []
+    edge_widths = []
+
+    for u, v in G.edges():
+        if tuple(sorted((u, v))) in tree_edges:
+            edge_colors.append('red')
+            edge_widths.append(1.5) # Thinner for a static plot
+        else:
+            edge_colors.append('#cccccc') # Gray
+            edge_widths.append(0.25)   # Much thinner for a static plot
+
+    print("Drawing graph with Matplotlib... (this may take a moment)")
+    plt.figure(figsize=(20, 20))
+
+    nx.draw_networkx_nodes(G, pos, node_size=10, node_color='blue')
+    nx.draw_networkx_edges(G, pos, edge_color=edge_colors, width=edge_widths)
+
+    plt.axis('off') # Hide the axes
+
+    output_path = 'output/sample/fig_2_bin_heap.png'
+
+    plt.savefig(output_path, dpi=300, bbox_inches='tight')
+    plt.clf()
 
 
 def real_world():
-    print("Testing Dongguan")
+    # Dhaka Road Data
+    txt_file_path = "data/real_world/dhaka_road_data.txt"
+    G = nx.Graph()
 
+    try:
+        G = nx.read_weighted_edgelist(txt_file_path, create_using=nx.Graph)
+        print(f"Successfully loaded graph from {txt_file_path}.")
+        print(f"Graph has {G.number_of_nodes()} nodes and {G.number_of_edges()} edges.")
+
+    except FileNotFoundError:
+        print(f"--- WARNING: File not found at {txt_file_path} ---")
+
+    except Exception as e:
+        print(f"Error loading graph from TXT: {e}")
+        print("The file might not be in 'weighted edge list' format. Please check the file.")
+        exit()
+
+    if G.number_of_nodes() == 0:
+        print("Graph is empty. Exiting.")
+        exit()
+
+    source_node = list(G.nodes())[0]
+    print(f"Running Dijkstra's algorithm from source node: {source_node}")
+
+    distances, predecessors = djk(G, source_node)
+
+    # The predecessors dict defines the shortest-path tree
+    tree_edges = set()
+    for node, pred in predecessors.items():
+        if pred is not None:
+            # We add a sorted tuple to uniquely identify undirected edges
+            tree_edges.add(tuple(sorted((node, pred))))
+
+    print(f"Identified {len(tree_edges)} edges in the shortest-path tree.")
+
+    nt = Network(height="800px", width="100%", notebook=True, directed=False)
+
+    # Add all nodes from the graph
+    nt.add_nodes(list(G.nodes()))
+
+    # Add all edges, coloring them based on tree membership
+    for u, v in G.edges():
+        # Check if this edge is part of our shortest-path tree
+        edge_tuple = tuple(sorted((u, v)))
+        
+        if edge_tuple in tree_edges:
+            # Tree edges are RED and thicker
+            nt.add_edge(u, v, color='red', width=4.5)
+        else:
+            # Other edges are GRAY and thinner
+            nt.add_edge(u, v, color='#cccccc', width=0.5)
+
+    output_file = f'{basepath}/dhaka_tree.html'
+    nt.save_graph(output_file)
+
+
+    # EPA Web
+    json_file_path = f"{basepath}/web_EPA.json"
+    G = nx.Graph()
+
+    try:
+        with open(json_file_path, 'r') as f:
+            data = json.load(f)
+            G = nx.node_link_graph(data, edges="edges")
+            
+        print(f"Successfully loaded graph from {json_file_path}.")
+        print(f"Graph has {G.number_of_nodes()} nodes and {G.number_of_edges()} edges.")
+
+    except FileNotFoundError:
+        print(f"--- WARNING: File not found at {json_file_path} ---")
+
+    except Exception as e:
+        print(f"Error loading graph from JSON: {e}")
+        print("The file might not be in 'node-link' format. Please check the file.")
+        exit()
+
+    if G.number_of_nodes() == 0:
+        print("Graph is empty. Exiting.")
+        exit()
+
+    source_node = list(G.nodes())[0]
+    print(f"Running Dijkstra's algorithm from source node: {source_node}")
+
+    distances, predecessors = djk(G, source_node)
+
+    # The predecessors dict defines the shortest-path tree
+    tree_edges = set()
+    for node, pred in predecessors.items():
+        if pred is not None:
+            # We add a sorted tuple to uniquely identify undirected edges
+            tree_edges.add(tuple(sorted((node, pred))))
+
+    print(f"Identified {len(tree_edges)} edges in the shortest-path tree.")
+
+    nt = Network(height="800px", width="100%", notebook=True, directed=False)
+
+    # Add all nodes from the graph
+    nt.add_nodes(list(G.nodes()))
+
+    # Add all edges, coloring them based on tree membership
+    for u, v in G.edges():
+        # Check if this edge is part of our shortest-path tree
+        edge_tuple = tuple(sorted((u, v)))
+        
+        if edge_tuple in tree_edges:
+            # Tree edges are RED and thicker
+            nt.add_edge(u, v, color='red', width=4.5)
+        else:
+            # Other edges are GRAY and thinner
+            nt.add_edge(u, v, color='#cccccc', width=0.5)
+
+    output_file = f'{basepath}/epa_web_tree.html'
+    nt.save_graph(output_file)
+
+    # LASTFM Asia
+    json_file_path = 'data/real_world/lastfm_asia_edges.json'
+    G = nx.Graph()
+
+    try:
+        with open(json_file_path, 'r') as f:
+            data = json.load(f)
+            G = nx.node_link_graph(data, edges="edges")
+            
+        print(f"Successfully loaded graph from {json_file_path}.")
+        print(f"Graph has {G.number_of_nodes()} nodes and {G.number_of_edges()} edges.")
+
+    except FileNotFoundError:
+        print(f"--- WARNING: File not found at {json_file_path} ---")
+
+    except Exception as e:
+        print(f"Error loading graph from JSON: {e}")
+        print("The file might not be in 'node-link' format. Please check the file.")
+        exit()
+
+    if G.number_of_nodes() == 0:
+        print("Graph is empty. Exiting.")
+        exit()
+
+    source_node = list(G.nodes())[0]
+    print(f"Running Dijkstra's algorithm from source node: {source_node}")
+
+    distances, predecessors = djk(G, source_node)
+
+    # The predecessors dict defines the shortest-path tree
+    tree_edges = set()
+    for node, pred in predecessors.items():
+        if pred is not None:
+            # We add a sorted tuple to uniquely identify undirected edges
+            tree_edges.add(tuple(sorted((node, pred))))
+
+    print(f"Identified {len(tree_edges)} edges in the shortest-path tree.")
+
+    nt = Network(height="800px", width="100%", notebook=True, directed=False)
+
+    # Add all nodes from the graph
+    nt.add_nodes(list(G.nodes()))
+
+    # Add all edges, coloring them based on tree membership
+    for u, v in G.edges():
+        # Check if this edge is part of our shortest-path tree
+        edge_tuple = tuple(sorted((u, v)))
+        
+        if edge_tuple in tree_edges:
+            # Tree edges are RED and thicker
+            nt.add_edge(u, v, color='red', width=4.5)
+        else:
+            # Other edges are GRAY and thinner
+            nt.add_edge(u, v, color='#cccccc', width=0.5)
+
+    output_file = f'{basepath}/lastfm_tree.html'
+    nt.save_graph(output_file)
 
 def benchmark():
     # Varying density, constant n

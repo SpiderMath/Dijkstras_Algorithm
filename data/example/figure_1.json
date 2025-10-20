@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    {"id": "S"},
+    {"id": "A"},
+    {"id": "B"},
+    {"id": "C"},
+    {"id": "D"},
+    {"id": "E"}
+  ],
+  "edges": [
+    {"source": "S", "target": "A", "weight": 3},
+    {"source": "S", "target": "B", "weight": 6},
+    {"source": "S", "target": "C", "weight": 1},
+    {"source": "A", "target": "B", "weight": 2},
+    {"source": "B", "target": "E", "weight": 4},
+    {"source": "D", "target": "B", "weight": 2},
+    {"source": "D", "target": "E", "weight": 1},
+    {"source": "C", "target": "B", "weight": 3},
+    {"source": "C", "target": "D", "weight": 3}
+  ]
+}

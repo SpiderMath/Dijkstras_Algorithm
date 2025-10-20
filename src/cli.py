@@ -11,7 +11,7 @@ menu_structure = {
         "Adjacency List + Fibonacci Heap implementation": tests.dijkstra_adj_list_fib_heap.test(dataset="REAL_WORLD"),
         "Compare various implementations": tests.comparisons.test(dataset="REAL_WORLD"),
     },
-    "Test a custom dataset (your dataset should be in tests.txt)": {
+    "Test a custom dataset (the ones shown in the report)": {
         "Adjacency Matrix + Unordered List implementation": tests.dijkstra_adj_matrix.test(dataset="CUSTOM"),
         "Adjacency List + Binary Heap implementation": tests.dijkstra_adj_list_bin_heap.test(dataset="CUSTOM"),
         "Adjacency List + Fibonacci Heap implementation": tests.dijkstra_adj_list_fib_heap.test(dataset="CUSTOM"),

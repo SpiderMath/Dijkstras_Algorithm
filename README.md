@@ -71,3 +71,7 @@ The file structure of the projects is as follows:
     ├───utils.py # General utils for the CLI
     └───cli.py # The main function
 ```
+
+## Warning
+
+Due to the size of the benchmark, it is recommended one set aside a significant amount of time for the dataset to finish computing, as there are a significantly high number of graphs that are evaluated, and three algorithms each graph, along with the fact that we take the average of the 10 runs on every graph to be the result.
